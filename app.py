@@ -364,7 +364,7 @@ def show_guide():
     st.write("위비티에서 수집한 공고를 지원 대상·유형·준비 기간과 관심사로 비교합니다.")
     st.write("조건 입력 → 추천받기 → 추천 이유와 원문 확인 → 관심 저장 또는 CSV 다운로드")
     st.write("분야·주간 마감·제목 단어 빈도 차트도 제공합니다.")
-    st.subheader("도트 캠퍼스에서 고르기")
+    st.subheader("캠퍼스에서 고르기")
     st.write("디자인관: 디자인/캐릭터/웹툰 + 예체능/미술/음악. 콘텐츠 도서관: 광고/마케팅 + 영상/UCC/사진 + 문학/글/시나리오.")
     st.write("학생회관: 공고 유형을 대외활동으로, 관심 분야는 미지정으로 설정합니다. 건물로 선택해도 지원 대상·키워드·최소 여유 기간은 유지합니다.")
     st.write("분야 선택 해제는 관심 분야만 비웁니다. 공고 유형과 키워드는 그대로이므로 모든 공고를 표시한다는 뜻은 아닙니다.")
@@ -383,12 +383,12 @@ def show_guide():
 
 
 def main():
-    st.set_page_config(page_title="나에게 맞는 기회 · 도트 캠퍼스", page_icon="↗", layout="wide", initial_sidebar_state="expanded")
+    st.set_page_config(page_title="나에게 맞는 기회 · 캠퍼스", page_icon="↗", layout="wide", initial_sidebar_state="expanded")
     styles = Path(BASE_DIR, "styles.css").read_text(encoding="utf-8")
     st.html("<style>" + styles + "</style>")
     saved_count = len(st.session_state.get("saved_ids", []))
     st.html('<header class="campus-header"><div class="campus-brand">나에게 맞는 기회 <span>↗</span></div>'
-            '<div class="campus-header-note">DOT CAMPUS <span>보관함 ' + str(saved_count) + '</span></div></header>')
+            '<div class="campus-header-note">CAMPUS <span>보관함 ' + str(saved_count) + '</span></div></header>')
     path = os.path.join(BASE_DIR, "data", "opportunities.csv")
     show_refresh_button(path)
     try:
