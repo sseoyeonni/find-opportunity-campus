@@ -1,7 +1,6 @@
 import os
 import math
 import re
-from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 
@@ -13,6 +12,7 @@ from recommender import normalize_keywords, validate_dataset, build_results, exp
 from collect import start_refresh_job, get_refresh_status
 from campus_component import campus_map
 from campus_state import apply_campus_event, building_for_conditions
+from campus_ui import APP_CSS
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KST = timezone(timedelta(hours=9))
@@ -384,8 +384,7 @@ def show_guide():
 
 def main():
     st.set_page_config(page_title="나에게 맞는 기회 · 캠퍼스", page_icon="↗", layout="wide", initial_sidebar_state="expanded")
-    styles = Path(BASE_DIR, "styles.css").read_text(encoding="utf-8")
-    st.html("<style>" + styles + "</style>")
+    st.html("<style>" + APP_CSS + "</style>")
     saved_count = len(st.session_state.get("saved_ids", []))
     st.html('<header class="campus-header"><div class="campus-brand">나에게 맞는 기회 <span>↗</span></div>'
             '<div class="campus-header-note">CAMPUS <span>보관함 ' + str(saved_count) + '</span></div></header>')

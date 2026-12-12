@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-캠퍼스는 완성된 HTML/CSS/JavaScript를 포함하므로 Node.js 설치나 프런트엔드 빌드가 필요 없습니다. 외부 이미지나 API 키도 필요 없습니다. 웹 글꼴을 불러올 수 없으면 기본 글꼴로 표시됩니다. 모션 감소 설정을 사용하면 캐릭터는 즉시 이동합니다.
+캠퍼스 화면의 HTML·CSS·JavaScript는 `campus_ui.py` 안의 문자열로 포함되어 있습니다. 별도 `.html`·`.css`·`.js` 파일이나 Node.js 설치, 프런트엔드 빌드가 필요 없습니다. 실행할 때만 임시 폴더에 화면을 생성하여 Streamlit에 연결합니다. 외부 이미지나 API 키도 필요 없습니다. 웹 글꼴을 불러올 수 없으면 기본 글꼴로 표시됩니다. 모션 감소 설정을 사용하면 캐릭터는 즉시 이동합니다.
 
 ## 새 앱으로 배포
 
@@ -39,11 +39,16 @@ Streamlit Community Cloud에서 **이 저장소**를 선택하고 브랜치 `mai
 
 - `app.py`: 기존 앱에 캠퍼스 연결, 필터 상태 연결, 화면 구성을 추가했습니다.
 - `campus_state.py`: 건물별 프리셋과 이벤트 중복 처리입니다.
-- `campus_component/`: 픽셀 지도, 학생 캐릭터, 이동과 Python 통신입니다.
-- `styles.css`, `.streamlit/config.toml`: 아이보리·초록·벽돌색의 화면 스타일입니다.
+- `campus_ui.py`: 앱 스타일과 캠퍼스 화면 전체를 파이썬 문자열로 보관합니다. HTML 구조, CSS 디자인, JavaScript 지도·캐릭터 이동·선택 통신 코드가 포함됩니다.
+- `campus_component/__init__.py`: `campus_ui.py`의 화면을 실행 중 임시 폴더에 생성하고 Streamlit과 연결합니다. 임시 화면은 제출 파일이 아닙니다.
+- `.streamlit/config.toml`: 앱의 기본 색상과 글꼴 종류를 설정합니다.
 - `recommender.py`, `collect.py`, `data/opportunities.csv`: 기반 원본과 동일한 파일입니다.
 - `requirements.txt`: 기존 패키지 조건에 `pyarrow>=14,<21`만 추가했습니다. 기존 NumPy 1.x 조건과 호환되도록 고정합니다.
 - `tests/`: 기존 기능 회귀 검사와 캠퍼스 연결 검사입니다.
+
+## 보고서에 포함할 전체 코드
+
+파일마다 셀을 나누어 `app.py`, `collect.py`, `recommender.py`, `campus_state.py`, `campus_ui.py`, `campus_component/__init__.py`를 넣으세요. 특히 `campus_ui.py`의 긴 문자열 안에 화면 코드 전체가 있으므로 생략하지 않습니다. 검사 코드도 제출하면 `tests/`의 네 `.py` 파일을 별도 셀로 포함하세요. `requirements.txt`와 `.streamlit/config.toml`의 내용도 파일별로 넣고, 데이터 파일 `data/opportunities.csv`는 별도 제출합니다. 화면 코드를 .py 안에 옮겼어도 HTML·CSS·JavaScript를 사용한 사실과 AI 활용 내용은 그대로 기재합니다.
 
 ## 검증
 
