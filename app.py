@@ -266,7 +266,8 @@ def read_conditions(data):
     categories = available_fields(data)
     with st.sidebar:
         st.header("나의 탐색 조건")
-        with st.form("conditions"):
+        form_key = "conditions_" + st.session_state.get("campus_token", "initial")
+        with st.form(form_key):
             target = st.selectbox("지원 대상", ["대학생", "일반인", "청소년"], key="condition_target")
             kinds = st.multiselect(
                 "찾고 있는 기회", ["대외활동", "공모전"], key="condition_kinds"
