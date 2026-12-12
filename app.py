@@ -382,7 +382,7 @@ def show_guide():
 
 
 def main():
-    st.set_page_config(page_title="나에게 맞는 기회 · 도트 캠퍼스", page_icon="↗", layout="wide", initial_sidebar_state="collapsed")
+    st.set_page_config(page_title="나에게 맞는 기회 · 도트 캠퍼스", page_icon="↗", layout="wide", initial_sidebar_state="expanded")
     styles = Path(BASE_DIR, "styles.css").read_text(encoding="utf-8")
     st.html("<style>" + styles + "</style>")
     saved_count = len(st.session_state.get("saved_ids", []))
